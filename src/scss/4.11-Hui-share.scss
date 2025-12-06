@@ -1,0 +1,72 @@
+/*4.11 分享到
+  name:      hui-share
+  example:
+  explain:  分享到
+*/
+
+.hui-share {
+  /*4.13.1 百度分享*/
+  &.bdsharebuttonbox {
+    a {
+      &.bds_more,
+      &.bds_weixin,
+      &.bds_qzone,
+      &.bds_sqq,
+      &.bds_tsina,
+      &.bds_tqq,
+      &.bds_douban {
+        display: inline-block;
+        background: none;
+        padding-left: 0;
+        text-decoration: none;
+        margin: 0;
+        margin-right: 6px;
+        height: auto;
+        line-height: auto;
+      }
+      &:hover {
+        text-decoration: none;
+      }
+      .share-text {
+        display: inline-block;
+        margin-right: 6px;
+        color: #999;
+        cursor: default;
+      }
+    }
+    &.bdshare-button-style0-16 {
+      a,
+      .share-text,
+      .hui-iconfont {
+        line-height: 16px;
+      }
+      .share-text,
+      .hui-iconfont {
+        font-size: 16px;
+      }
+    }
+    &.bdshare-button-style0-24 {
+      a,
+      .share-text,
+      .hui-iconfont {
+        line-height: 24px;
+      }
+      .share-text,
+      .hui-iconfont {
+        font-size: 24px;
+      }
+    }
+  }
+ 
+  /*4.13.2 jiathis分享*/
+  &.jiathis_style_24x24 {
+    .jtico {
+      background: none;
+      padding-left: 0!important;
+    }
+    .jiathis_separator {
+      margin-left: 0;
+      margin-right: 6px;
+    }
+  }
+}

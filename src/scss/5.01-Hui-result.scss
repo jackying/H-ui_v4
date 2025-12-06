@@ -1,0 +1,48 @@
+$primary-color:#5a98de;
+$success-color:#5eb95e;
+$warning-color: #f37b1d;
+$error-color: #c00;
+
+/*5.1 结果页
+  name:    hui-result
+*/
+.hui-result {
+  padding-top: 60px;
+  padding-bottom: 60px;
+  text-align: center;
+  .hui-result-icon {
+    text-align: center;
+    .hui-iconfont {
+      font-size: 72px; 
+    }
+  }
+  .hui-result-title {
+    font-size: 24px;
+    color: #afb5bf;
+    text-align: center;
+  }
+  .hui-result-extra {
+    font-size: 14px;
+    color: #afb5bf;
+  }
+  &.hui-result-success {
+    .hui-iconfont {
+      color: $success-color;
+    }
+  }
+  &.hui-result-info {
+    .hui-iconfont {
+      color: $primary-color;
+    }
+  }
+  &.hui-result-warning {
+    .hui-iconfont {
+      color: $warning-color;
+    }
+  }
+  &.hui-result-error {
+    .hui-iconfont {
+      color: $error-color;
+    }
+  }
+}

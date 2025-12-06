@@ -1,0 +1,1095 @@
+$primary-color:#5a98de;
+$secondary-color:#3bb4f2;
+$success-color:#5eb95e;
+$warning-color: #f37b1d;
+$danger-color: #dd514c;
+$error-color: #c00;
+
+@mixin boxShadow($v) {
+  -webkit-box-shadow: $v;
+  box-shadow: $v;
+}
+@mixin borderRadius($v) {
+  -ms-border-radius: &v;
+  border-radius: $v;
+}
+/*3.1 排版
+  name:      hui-typography
+
+*/
+
+/*3.1.1  标题
+  Example：
+    <h1>h1. 大标题<small>小标题</small></h1>
+    <h2>h2. 大标题<small>小标题</small></h2>
+    <h3>h3. 大标题<small>小标题</small></h3>
+    <h4>h4. 大标题<small>小标题</small></h4>
+    <h5>h5. 大标题<small>小标题</small></h5>
+    <h6>h6. 大标题<small>小标题</small></h6>
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 500;
+  line-height: 1.1;
+  color: inherit;
+  small {
+    font-weight: 400;
+    line-height: 1;
+    color: #999;
+  }
+}
+h1,
+h2,
+h3 {
+  padding-top: 20px;
+  padding-bottom: 10px;
+  small,
+  .small {
+    font-size: 65%;
+  }
+}
+h4,
+h5,
+h6 {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  small,
+  .small {
+    font-size: 75%;
+  }
+}
+
+h1 {
+  font-size: 36px;
+}
+h2 {
+  font-size: 30px;
+}
+h3 {
+  font-size: 24px;
+}
+h4 {
+  font-size: 18px;
+}
+h5 {
+  font-size: 14px;
+}
+h6 {
+  font-size: 12px;
+}
+
+/*3.1.2  强调
+  example:
+    <p>这是段落，向下10像素间距</p>
+    <smail>小型文本，是父容器字体大小的85%</smail>
+    <strong>重要文本，加粗显示</strong>
+    <em>被强调的文本，斜体显示</em>
+    <u>带下划线的文本</u>
+    <cite>引用</cite>
+    <mark>突出显示文本</mark>
+    <del>带删除线的文本</del>
+    <pre class="prettyprint linenums">预格式化的文本</pre>
+*/
+p {
+  margin-bottom: 10px;
+}
+/*段落*/
+small {
+  font-size: 85%;
+}
+/*小型文本*/
+b,
+strong {
+  font-weight: bold;
+}
+/*重要的文本，加粗*/
+em {
+  font-style: italic;
+}
+cite {
+  font-style: normal;
+}
+/*引用*/
+mark {
+  color: #000;
+  background: #ff0;
+}
+/*计算机代码文本*/
+dfn {
+  font-style: italic;
+}
+/*删除线*/
+del {
+  font-family: Simsun;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: monospace, serif;
+  font-size: 1em;
+}
+pre {
+  white-space: pre-wrap;
+}
+/*预格式化的文本*/
+.uppercase {
+  text-transform: uppercase;
+}
+/*文字大写*/
+.lowercase {
+  text-transform: lowercase;
+}
+/*文字小写*/
+.capitalize {
+  text-transform: capitalize;
+}
+/*首字母大写*/
+.en {
+  font-family: Arial!important;
+}
+
+/*3.1.3  对齐
+  name:        text-align
+  example:    class="text-l|text-r|text-c|va-t|va-m|va-b"
+  explain:    
+    .text-水平对齐 （.text-l左对齐|.text-r右对齐|.text-c居中对齐）
+    .va-上下对齐 （.va-t 居上对齐|.va-m 居中对齐|.va-b 居下对齐）
+*/
+.text-l {
+  text-align: left;
+}
+.text-r {
+  text-align: right;
+}
+.text-c {
+  text-align: center;
+}
+.va * {
+  vertical-align: sub!important;
+  *vertical-align: middle!important;
+  _vertical-align: middle!important;
+}
+.va-t {
+  vertical-align: top!important;
+}
+.va-m {
+  vertical-align: middle!important
+}
+.va-b {
+  vertical-align: bottom!important
+}
+
+/*3.1.4  定位
+  name:        position
+  example:    class="pos-r|pos-a|pos-f"
+  explain:    .pos-r 相对定位|.pos-a 绝对定位|.pos-f 固定
+*/
+.pos-r {
+  position: relative
+}
+.pos-a {
+  position: absolute
+}
+
+.pos-f {
+  position: fixed
+}
+
+
+/*3.1.5  浮动
+  name:        float
+  example:    class="f-l|f-r"
+  explain:    .f-l 左浮动|.f-r 右浮动
+*/
+.f-l {
+  float: left!important;
+  _display: inline
+}
+.f-r {
+  float: right!important;
+  _display: inline
+}
+[class*="span"].f-r {
+  float: right
+}
+
+/*控制元素对定位的位置：居左|居右|j居上|居下*/
+.pos-left {
+  left: 0;
+  right: auto
+}
+.pos-right {
+  right: 0;
+  left: auto
+}
+.pos-top {
+  top: 0;
+  bottom: auto
+}
+.pos-bottom {
+  top: auto;
+  bottom: 0
+}
+
+/*3.1.6  文字单行溢出省略号
+  name:        text-overflow
+  example:    class="text-overflow"
+*/
+.text-overflow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap
+}
+
+/*3.1.7  线条
+  name:        line
+  example:    class="line"
+*/
+.line {
+  font-size: 0;
+  line-height: 0;
+  border-top: solid 1px #eee;
+  float: none
+}
+
+/*3.1.8  外边距
+  name:        margin
+  example:    class="mt-5|mt-10..."
+  explain:    .mt表示上边距|.mb表示下边距|.ml表示左边距|.mr表示右边距
+*/
+.mt-5 {
+  margin-top: 5px
+}
+.mt-10 {
+  margin-top: 10px
+}
+.mt-15 {
+  margin-top: 15px
+}
+.mt-20 {
+  margin-top: 20px
+}
+.mt-25 {
+  margin-top: 25px
+}
+.mt-30 {
+  margin-top: 30px
+}
+.mt-35 {
+  margin-top: 35px
+}
+.mt-40 {
+  margin-top: 40px
+}
+.mt-50 {
+  margin-top: 50px
+}
+.mb-5 {
+  margin-bottom: 5px
+}
+.mb-10 {
+  margin-bottom: 10px
+}
+.mb-15 {
+  margin-bottom: 15px
+}
+.mb-20 {
+  margin-bottom: 20px
+}
+.mb-30 {
+  margin-bottom: 30px
+}
+.mb-40 {
+  margin-bottom: 40px;
+}
+.mb-50 {
+  margin-bottom: 50px;
+}
+.ml-5 {
+  margin-left: 5px;
+}
+.ml-10 {
+  margin-left: 10px;
+}
+.ml-15 {
+  margin-left: 15px;
+}
+.ml-20 {
+  margin-left: 20px;
+}
+.ml-30 {
+  margin-left: 30px;
+}
+.ml-40 {
+  margin-left: 40px;
+}
+.ml-50 {
+  margin-left: 50px;
+}
+.mr-5 {
+  margin-right: 5px;
+}
+.mr-10 {
+  margin-right: 10px;
+}
+.mr-15 {
+  margin-right: 15px;
+}
+.mr-20 {
+  margin-right: 20px;
+}
+.mr-30 {
+  margin-right: 30px;
+}
+.mr-40 {
+  margin-right: 40px;
+}
+.mr-50 {
+  margin-right: 50px;
+}
+
+/*3.1.9  内填充
+  name:        padding
+  example:    class="pt-5|pt-10|……"
+  explain:    .pt表示上填充|.pb表示下填充|.pl表示左填充|.pr表示右填充
+*/
+.pt-5 {
+  padding-top: 5px;
+}
+.pt-10 {
+  padding-top: 10px;
+}
+.pt-15 {
+  padding-top: 15px
+}
+.pt-20 {
+  padding-top: 20px
+}
+.pt-25 {
+  padding-top: 25px
+}
+.pt-30 {
+  padding-top: 30px
+}
+.pb-5 {
+  padding-bottom: 5px
+}
+.pb-10 {
+  padding-bottom: 10px
+}
+.pb-15 {
+  padding-bottom: 15px
+}
+.pb-20 {
+  padding-bottom: 20px
+}
+.pb-25 {
+  padding-bottom: 25px
+}
+.pb-30 {
+  padding-bottom: 30px
+}
+.pl-5 {
+  padding-left: 5px
+}
+.pl-10 {
+  padding-left: 10px
+}
+.pl-15 {
+  padding-left: 15px
+}
+.pl-20 {
+  padding-left: 20px
+}
+.pl-25 {
+  padding-left: 25px
+}
+.pl-30 {
+  padding-left: 30px
+}
+.pr-5 {
+  padding-right: 5px
+}
+.pr-10 {
+  padding-right: 10px
+}
+.pr-15 {
+  padding-right: 15px
+}
+.pr-20 {
+  padding-right: 20px
+}
+.pr-25 {
+  padding-right: 25px
+}
+.pr-30 {
+  padding-right: 30px
+}
+.pd-5 {
+  padding: 5px
+}
+.pd-10 {
+  padding: 10px
+}
+.pd-15 {
+  padding: 15px
+}
+.pd-20 {
+  padding: 20px
+}
+.pd-25 {
+  padding: 25px
+}
+.pd-30 {
+  padding: 30px
+}
+.pd-40 {
+  padding: 40px
+}
+
+/*3.1.10 边框，css3圆角
+  name:        border
+  example:     class="bk-gray radius"
+  explain:     .bk_gray 边框|radius 圆角|round 椭圆 | circle 圆形
+*/
+.bk-gray {
+  border: solid 1px #eee
+}
+.radius {
+  @include borderRadius(4px);
+  &.size-MINI {
+    @include borderRadius(3px);
+  }
+  &.size-L {
+    @include borderRadius(5px);
+  }
+  &.size-XL {
+    @include borderRadius(6px);
+  }
+}
+.round {
+  @include borderRadius(50%);
+  overflow: hidden;
+}
+
+/*3.1.11 css3阴影
+  name:       shadow
+  example:    class="box-shadow|text-shadow"
+  explain:    box_shadow 块级元素阴影，全局样式，可用在表格，文本框，文本域，div等块级元素上。text-shadow 文字阴影
+*/
+.box-shadow {
+  @include boxShadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+.text-shadow {
+  -webkit-text-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.2)
+}
+
+/*3.1.12 行内分割竖线
+  name:       hui-pipe  hui-divider
+  example:    <span class="hui-pipe">|</span>
+*/
+.hui-pipe {
+  margin: 0 5px;
+  color: #ccc;
+  font-size: 10px!important
+}
+
+.hui-divider {
+  position: relative;
+  margin: 24px 0;
+  height: 1px;
+  width: 100%;
+  min-width: 100%;
+  border-top: solid 1px #ddd;
+  .hui-divider-box {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -11px;
+    text-align: center;
+    .hui-divider-text {
+      background-color: #fff;
+      padding: 0 10px;
+      line-height: 20px;
+      height: 20px;
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(0,0,0,.85);
+      white-space: nowrap;
+      text-align: center;
+    }
+  }
+  &.text-l {
+    .hui-divider-box {
+      text-align: left;
+      padding-left: 20px;
+    }
+  }
+  &.text-r {
+    .hui-divider-box {
+      text-align: right;
+      padding-right: 20px;
+    }
+  }
+}
+
+/*3.1.13 文字大小
+  name:        font-size
+  example:    class="f-12|f-14|f-16|f-18|f-20|f-24|f-26|f-28|f-30"
+  explain:    12px字体|14px字体|16px字体|18px字体|20px字体|24px字体|26px字体|28px字体|30px字体
+*/
+.f-12 {
+  font-size: 12px
+}
+.f-14 {
+  font-size: 14px
+}
+.f-16 {
+  font-size: 16px
+}
+.f-18 {
+  font-size: 18px
+}
+.f-20 {
+  font-size: 20px
+}
+.f-22 {
+  font-size: 22px
+}
+.f-24 {
+  font-size: 24px
+}
+.f-26 {
+  font-size: 26px
+}
+.f-28 {
+  font-size: 28px
+}
+.f-30 {
+  font-size: 30px
+}
+
+/*3.1.14 文字行距
+  name:        line-height
+  example:    class="lh-16|lh-18|lh-20|lh-22|lh-24|lh-26|lh-28|lh-30"
+  explain:    16px行高|18px行高|20px行高|22px行高|24px行高|26px行高|30px行高
+*/
+.lh-16 {
+  line-height: 16px
+}
+
+.lh-18 {
+  line-height: 18px
+}
+
+.lh-20 {
+  line-height: 20px
+}
+.lh-22 {
+  line-height: 22px
+}
+
+.lh-24 {
+  line-height: 24px
+}
+
+.lh-26 {
+  line-height: 26px
+}
+.lh-28 {
+  line-height: 28px;
+}
+.lh-30 {
+  line-height: 30px;
+}
+
+/*3.1.15 文字颜色
+  name:       color
+  example:    class="c-primary|c-sub|c-success|c-danger|c-warning|c-333|c-666|c-999|c-red|c-green|c-blue|c-white|c-black|c-orange"
+  explain:    主要颜色|次主色|强调色—成功|强调色—危险|强调色—警告色|强调色—错误色|次主色—浅黑|辅助色—灰色|标准色—红色|标准色—绿色|标准色—蓝色|标准色—白色|标准色—黑色|标准色—橙色
+*/
+/*全局默认链接颜色*/
+body {
+  background-color: #fff;
+  color: #333;
+  .bg-fff {
+    background-color: #fff;
+  }
+  a {
+    color: #333;
+  }
+  a:hover,
+  .active a {
+    color: #06c;
+  }
+  .c-primary,
+  .c-primary a,
+  a.c-primary {
+    color: $primary-color;
+  }
+  .c-primary a:hover,
+  a.c-primary:hover {
+    color: $primary-color;
+  }
+
+  .c-secondary,
+  .c-secondary a,
+  a.c-secondary {
+    color: #555;
+  }
+  .c-secondary a:hover,
+  a.c-secondary:hover {
+    color: #555;
+  }
+
+  .c-success,
+  .c-success a,
+  a.c-success {
+    color: $secondary-color;
+  }
+  .c-success a:hover,
+  a.c-success:hover {
+    color: $secondary-color
+  }
+
+  .c-danger,
+  .c-danger a,
+  a.c-danger {
+    color: $danger-color
+  }
+  .c-danger a:hover,
+  a.c-danger:hover {
+    color: $danger-color
+  }
+
+  .c-warning,
+  .c-warning a,
+  a.c-warning {
+    color: $warning-color;
+  }
+  .c-warning a:hover,
+  a.c-warning:hover {
+    color: $warning-color;
+  }
+
+  .c-error,
+  .c-error a,
+  a.c-error {
+    color: $error-color;
+  }
+  .c-error a:hover,
+  a.c-error:hover {
+    color: $error-color;
+  }
+
+  .c-333,
+  .c-333 a,
+  a.c-333 {
+    color: #333
+  }
+  .c-333 a:hover,
+  a.c-333:hover {
+    color: #333
+  }
+
+  .c-666,
+  .c-666 a,
+  a.c-666 {
+    color: #666
+  }
+  .c-666 a:hover,
+  a.c-666:hover {
+    color: #666
+  }
+
+  .c-999,
+  .c-999 a,
+  a.c-999 {
+    color: #999
+  }
+  .c-999 a:hover,
+  a.c-999:hover {
+    color: #999
+  }
+
+  .c-red,
+  .c-red a,
+  a.c-red {
+    color: red
+  }
+  .c-red a:hover,
+  a.c-red:hover {
+    color: red
+  }
+
+  .c-green,
+  .c-green a,
+  a.c-green {
+    color: green
+  }
+  .c-red a:hover,
+  a.c-red:hover {
+    color: green
+  }
+
+  .c-blue,
+  .c-blue a,
+  a.c-blue {
+    color: blue
+  }
+  .c-blue a:hover,
+  a.c-blue:hover {
+    color: blue
+  }
+
+  .c-white,
+  .c-white a,
+  a.c-white {
+    color: white
+  }
+  .c-white a:hover,
+  a.c-white:hover {
+    color: white
+  }
+
+  .c-black,
+  .c-black a {
+    color: #000;
+  }
+  .c-black a:hover,
+  a.c-black:hover {
+    color: #000;
+  }
+
+  .c-orange,
+  .c-orange a,
+  a.c-orange {
+    color: orange;
+  }
+  .c-orange a:hover,
+  a.c-orange:hover {
+    color: orange;
+  }
+}
+
+/*3.1.16 缩略语
+  example:    <abbr title="User Interface" class="initialism">UI</abbr>
+  explain:
+*/
+abbr[title],
+abbr[data-original-title] {
+  cursor: help;
+  border-bottom: 1px dotted #999
+}
+abbr.initialism {
+  font-size: 90%;
+  text-transform: uppercase
+}
+
+/*3.1.17 地址
+  example:    <address>北京市海淀区上地……</address>
+  explain:
+*/
+address {
+  display: block;
+  margin-bottom: 20px;
+  font-style: normal;
+  line-height: 20px
+}
+
+/*3.1.18 引用
+  example:    <blockquote>这是引用的内容</blockquote>
+  explain:
+*/
+blockquote {
+  padding: 0 0 0 15px;
+  margin: 0 0 20px;
+  border-left: 5px solid #eee;
+  p {
+    margin-bottom: 0;
+    font-size: 17.5px;
+    font-weight: 300;
+    line-height: 1.25;
+  }
+  small {
+    display: block;
+    line-height: 20px;
+    color: #999;
+  }
+  &.text-r {
+    padding-right: 15px;
+    padding-left: 0;
+    border-right: 5px solid #eee;
+    border-left: 0;
+    p {
+      text-align: right;
+    }
+    small {
+      text-align: right;
+      &:before {
+        content: '';
+      }
+    }
+  }
+}
+q:before,
+q:after,
+blockquote:before,
+blockquote:after {
+  content: ""
+}
+q {
+  /*短的引用*/
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+
+/*3.1.19 上标，下标
+  example:    <sup>2</sup>  <sub>2<sub>
+  explain:    上标|下标
+*/
+sub,
+sup {
+  position: relative;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+sup {
+  top: -0.5em;
+}
+sub {
+  bottom: -0.25em;
+}
+
+/*3.1.20 内容样式
+  name:        hui-article-content
+  example:    <div class="hui-article-content"><p>……</p></div>
+  explain:    内容样式
+*/
+.hui-article-content {
+  position: relative;
+  font-size: 17px;
+  line-height: 1.8;
+  overflow: hidden;
+  text-align: left;
+  word-break: break-all;
+  word-wrap: break-word;
+  h3 {
+    font-size: 18px;
+  }
+  h4 {
+    font-size: 16px;
+  }
+  p {
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    word-break: break-all;
+    &.text-c {
+      text-align: center;
+    }
+  }
+  img {
+    max-width: 100%;
+  }
+  ul {
+    text-indent: 2em;
+  }
+  .indent {
+    text-indent: 2em;
+  }
+}
+
+@media (max-width: 767px) {
+  .hui-article-content {
+    .content {
+      font-size: 16px
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .hui-article-content {
+    .content img {
+      max-width: 100%!important;
+      height: auto!important;
+    }
+  }
+}
+
+/*3.1.21 描述
+  name:      style_dldtdd
+  explain:   .dl-horizontal 水平描述，默认不加为垂直模式。
+*/
+.dl-horizontal {
+  dt {
+    float: left;
+    width: 160px;
+    overflow: hidden;
+    clear: left;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  dd {
+    margin-left: 180px;
+  }
+}
+
+/*3.1.22 隐藏 显示
+  name:        style_display
+  example:    <div class="hide">隐藏的内容</div> <div class="show">显示的内容</div>
+  explain:        .hide 隐藏 / .show 显示
+*/
+
+.hide {
+  display: none;
+}
+[hidden] {
+  display: none;
+}
+.hidden {
+  display: none!important;
+  visibility: hidden!important;
+}
+
+.f-hide {
+  font: 0/0 a;
+  color: transparent;
+  text-shadow: none;
+  background-color: transparent;
+  border: 0;
+}
+
+[class*="span"].hide,
+.hui-row-fluid [class*="span"].hide {
+  display: none;
+}
+
+.show {
+  display: block;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+
+/*3.1.23 尺寸  
+  新增尺寸全局类名，用于表单、按钮、表格、头像、标签等元素上，要与元素一起配合使用，方能看到效果
+*/
+
+/*中 缺省默认尺寸，可以不写，可以理解为：均码*/
+/*超大*/
+
+.hui-input-text,
+.hui-btn,
+.hui-input-text.size-M,
+.hui-btn.size-M {
+  font-size: 14px;
+  height: 31px;
+  *height: auto;
+  line-height: 1.42857;
+  padding: 4px;
+}
+
+/*默认为M，可以不写，可以理解为：均码*/
+a.hui-btn,
+a.hui-btn.size-M,
+span.hui-btn,
+span.hui-btn.size-M {
+  line-height: 21px;
+}
+
+.hui-btn,
+.hui-btn.size-M {
+  padding: 4px 12px;
+}
+
+.hui-input-text,
+.hui-btn {
+  &.size-MINI {
+    font-size: 12px;
+    height: 23px;
+    padding: 1px 2px;
+    line-height: 1.42857;
+  }
+  &.size-MINI {
+    line-height: 21px;
+    padding: 1px 4px;
+  }
+  &.size-S {
+    font-size: 12px;
+    height: 27px;
+    padding: 3px;
+    line-height: 1.42857;
+  }
+  &.size-L {
+    font-size: 16px;
+    height: 41px;
+    padding: 8px;
+  }
+  &.size-XL {
+    font-size: 18px;
+    height: 48px;
+    padding: 10px;
+  }
+}
+a.hui-btn.size-S,
+span.hui-btn.size-S {
+  line-height: 19px;
+}
+.hui-btn.size-S {
+  padding: 3px 8px;
+}
+a.hui-btn.size-L,
+span.hui-btn.size-L {
+  line-height: 23px;
+}
+.hui-btn.size-L {
+  padding: 8px 16px;
+}
+a.hui-btn.size-XL,
+span.hui-btn.size-XL {
+  line-height: 26px;
+}
+.hui-btn.size-XL {
+  padding: 10px 24px;
+}
+@media (max-width: 767px) {
+  .responsive{
+    .hui-input-text.size-MINI,
+    .hui-btn.size-MINI {
+      height: 24px;
+    }
+    .hui-input-text.size-S,
+    .hui-btn.size-S {
+      font-size: 14px;
+      height: 30px;
+    }
+    .hui-input-text,
+    .hui-btn,
+    .hui-input-text.size-M,
+    .hui-btn.size-M {
+      font-size: 16px;
+      height: 36px;
+    }
+    .hui-input-text.size-L,
+    .hui-btn.size-L {
+      font-size: 18px;
+      height: 42px;
+    }
+    .hui-input-text.size-XL,
+    .hui-btn.size-XL {
+      font-size: 20px;
+      height: 48px;
+    }
+  }
+}

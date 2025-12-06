@@ -1,0 +1,112 @@
+@mixin transition($v) {
+  transition: $v;
+}
+
+@mixin transform($v) {
+  transform: $v;
+}
+
+/*2.1 布局
+  name:      hui-layout
+*/
+.hui-container-wrapper {
+  background-color:#fff;
+  position: relative;
+  z-index: 9;
+  zoom: 1;
+  top: 0px;
+  .hui-container-bg{ display: none}
+}
+.hui-side-box {display:none}
+
+.hui-layout-content,
+.hui-layout-content-fluid {
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media ( min-width: 992px) {
+  .hui-layout-content {width: 960px}
+}
+@media ( min-width: 1200px) {
+  .hui-layout-content {width: 1170px}
+}
+@media ( min-width: 1300px) {
+  .hui-layout-content {width: 1270px}
+}
+@media print {
+  .hui-layout-content {width: auto}
+}
+
+@media (max-width: 767px) {
+  html,
+  body { overflow: hidden; height: 100%; }
+  body,
+  .hui-article-content {font-size:16px; line-height: 1.6}
+  .hui-ad-img img { width: 100%; height: auto}
+  
+  .hui-container-wrapper {
+    position:fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    width: auto;
+    .hui-container-bg {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      display: block;
+      z-index:2000;
+    }
+    .hui-container-wap{ 
+      height: 100%;
+      width: 100%;
+      min-width: 320px;
+      overflow: auto;
+    }
+  }
+  
+  /*隐藏的菜单*/
+  .hui-side-box {
+    position:absolute;
+    display:block;
+    z-index:0;
+    right:-250px;
+    top:0;
+    bottom:0;
+    width:250px;
+    transition: all 0.2s ease 0s;
+    background-color:#303135;
+    .hui-nav {
+      display:block;
+      li {
+        border-bottom:1px solid #222;
+        display:block;
+        a {
+          color: #fff;
+          display: block;
+          padding-left: 20px;
+          padding: 10px 30px;
+          &:hover {text-decoration: none;}
+        }
+      }
+    }
+  }
+  
+  body.hui-side-box-open {
+    .hui-side-box {
+      right: 0;
+      z-index: 100;
+    }
+    .hui-container-wrapper{
+      .hui-container-bg {
+        bottom:0;
+        right:0;
+      }
+    }
+  }
+}

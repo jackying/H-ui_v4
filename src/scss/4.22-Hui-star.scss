@@ -1,0 +1,70 @@
+/*4.22 星星评价
+  name:      hui-star
+  sample:
+    显示分数效果 可以是百分比
+    <div class="hui-star hui-star-show size-M">
+      <span class="hui-star-item" style="width:75%"></span>
+    </div>
+
+    打分效果 结构是js生成。
+    <div class="hui-star size-M "></div>
+*/
+.hui-star{
+  font-size: 0;
+  line-height: 0;
+  .hui-star-item {
+    display: inline-block;
+    text-align: center;
+  }
+  &.hui-star-show {
+    background: url(../images/star/iconpic-star-S-default.png) repeat-x 0 0;
+    .hui-star-item {
+      background: url(../images/star/iconpic-star-S.png) repeat-x 0 0;
+      &.star-1 {
+        width: 20%;
+      }
+
+      &.star-2 {
+        width: 40%;
+      }
+
+      &.star-3 {
+        width: 60%;
+      }
+
+      &.star-4 {
+        width: 80%;
+      }
+
+      &.star-5 {
+        width: 100%;
+      }
+    }
+  }
+  &.size-S {
+    width: 80px;
+    height: 16px;
+    background-size:16px;
+    .hui-star-item {
+      height: 16px;
+      background-size: 16px;
+    }
+    img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  &.size-M {
+    width: 120px;
+    height: 24px;
+    background-size: 24px;
+    .hui-star-item {
+      height: 24px;
+      background-size: 24px;
+    }
+    img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
